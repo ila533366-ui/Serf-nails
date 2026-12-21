@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Студия маникюра «SERF»</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #141215; color: #fff; padding: 16px; padding-bottom: 40px; }
+    .header { margin-bottom: 20px; }
+    .header h1 { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px; }
+    .header p { color: #9e95a3; font-size: 13px; margin-top: 4px; }
+    .section-title { color: #f29cb8; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin: 20px 0 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .card { background: #1f1b21; border: 1.5px solid #302a33; border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.15s; }
+    .card.active { border-color: #f29cb8; background: rgba(242, 156, 184, 0.12); }
+    .master-card { text-align: center; padding: 12px 8px; }
+    .card-title { font-weight: 600; font-size: 14px; line-height: 1.3; }
+    .card-sub { color: #9e95a3; font-size: 11px; margin-top: 4px; line-height: 1.35; }
+    .service-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .price { color: #f29cb8; font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .time-slot { background: #1f1b21; border: 1px solid #302a33; color: #fff; padding: 10px 0; border-radius: 10px; text-align: center; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .time-slot.active { background: #f29cb8; color: #141215; border-color: #f29cb8; font-weight: 700; }
+    input { width: 100%; background: #1f1b21; border: 1px solid #302a33; border-radius: 12px; padding: 14px; color: #fff; font-size: 15px; margin-bottom: 10px; outline: none; }
+    input:focus { border-color: #f29cb8; }
+    .submit-btn { width: 100%; background: #f29cb8; color: #141215; border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 700; margin-top: 10px; cursor: pointer; }
+    .submit-btn:disabled { opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>💅 Студия «SERF»</h1>
+    <p>Эстетичный маникюр и педикюр онлайн</p>
+  </div>
+
+  <div class="section-title">1. ВЫБЕРИТЕ МАСТЕРА</div>
+  <div class="grid-3" id="masters">
+    <div class="card master-card active" data-val="Алина (Топ-мастер)">
+      <div class="card-title">Алина</div>
+      <div class="card-sub">Топ-мастер<br>Опыт 5 лет</div>
+    </div>
+    <div class="card master-card" data-val="Ксения (Мастер)">
+      <div class="card-title">Ксения</div>
+      <div class="card-sub">Мастер<br>Опыт 3 года</div>
+    </div>
+    <div class="card master-card" data-val="Дарья (Мастер)">
+      <div class="card-title">Дарья</div>
+      <div class="card-sub">Мастер<br>Опыт 4 года</div>
+    </div>
+  </div>
+
+  <div class="section-title">2. УСЛУГА И ПРАЙС</div>
+  <div id="services">
+    <div class="card service-card active" data-val="Гигиенический маникюр и педикюр (1 500 ₽)">
+      <div>
+        <div class="card-title">Гигиенический маникюр и педикюр</div>
+        <div class="card-sub">Классический, аппаратный или комбинированный: обработка кутикулы, форма, удаление огрубелостей</div>
+      </div>
+      <div class="price">1 500 ₽</div>
+    </div>
+
+    <div class="card service-card" data-val="Покрытие и укрепление (1 000 ₽)">
+      <div>
+        <div class="card-title">Покрытие и укрепление</div>
+        <div class="card-sub">Снятие старого гель-лака, нанесение нового, укрепление гелем, полигелем или акригелем</div>
+      </div>
+      <div class="price">1 000 ₽</div>
+    </div>
+
+    <div class="card service-card" data-val="Моделирование и наращивание (1 500 ₽)">
+      <div>
+        <div class="card-title">Моделирование и наращивание</div>
+        <div class="card-sub">Увеличение длины, арочное моделирование, коррекция гелем, полигелем или акрилом</div>
+      </div>
+      <div class="price">1 500 ₽</div>
+    </div>
+
+    <div class="card service-card" data-val="Дизайн ногтей (1 200 ₽)">
+      <div>
+        <div class="card-title">Дизайн</div>
+        <div class="card-sub">Френч, лунный, арт-дизайн, ручная роспись, слайдеры, градиент (омбре), стразы и блёстки</div>
+      </div>
+      <div class="price">1 200 ₽</div>
+    </div>
+
+    <div class="card service-card" data-val="Спа-уход для рук и ног (1 200 ₽)">
+      <div>
+        <div class="card-title">Спа-уход</div>
+        <div class="card-sub">Парафинотерапия, питательные маски, пилинги и увлажняющий массаж</div>
+      </div>
+      <div class="price">1 200 ₽</div>
+    </div>
+  </div>
+
+  <div class="section-title">3. ДАТА И ВРЕМЯ</div>
+  <input type="date" id="dateInput">
+  <div class="grid-4" id="times">
+    <div class="time-slot">10:00</div>
+    <div class="time-slot">12:00</div>
+    <div class="time-slot">14:00</div>
+    <div class="time-slot active">16:00</div>
+    <div class="time-slot">18:00</div>
+    <div class="time-slot">19:30</div>
+  </div>
+
+  <div class="section-title">4. ВАШИ КОНТАКТЫ</div>
+  <input type="text" id="nameInput" placeholder="Ваше имя">
+  <input type="tel" id="phoneInput" placeholder="+7 (___) ___-__-__">
+
+  <button class="submit-btn" id="submitBtn" onclick="sendBooking()">Подтвердить запись</button>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    document.getElementById('dateInput').valueAsDate = new Date();
+
+    function setupSelect(containerId, itemSelector) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll(itemSelector).forEach(el => {
+        el.addEventListener('click', () => {
+          container.querySelectorAll(itemSelector).forEach(i => i.classList.remove('active'));
+          el.classList.add('active');
+        });
+      });
+    }
+    setupSelect('masters', '.master-card');
+    setupSelect('services', '.service-card');
+    setupSelect('times', '.time-slot');
+
+    async function sendBooking() {
+      const name = document.getElementById('nameInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const date = document.getElementById('dateInput').value;
+
+      if (!name || !phone) {
+        if (tg && tg.showAlert) tg.showAlert('Пожалуйста, укажите ваше имя и телефон');
+        else alert('Пожалуйста, укажите ваше имя и телефон');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Отправляем...';
+
+      const master = document.querySelector('#masters .active').dataset.val;
+      const service = document.querySelector('#services .active').dataset.val;
+      const time = document.querySelector('#times .active').innerText;
+      const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
+        ? '@' + tg.initDataUnsafe.user.username
+        : 'без юзернейма';
+
+      const text = `💅 НОВАЯ ЗАПИСЬ В СТУДИЮ «SERF»!\n\n` +
+                   `👩‍🎨 Мастер: ${master}\n` +
+                   `✨ Услуга: ${service}\n` +
+                   `📅 Дата и время: ${date} в ${time}\n` +
+                   `👤 Клиент: ${name} (${tgUser})\n` +
+                   `📞 Телефон: ${phone}`;
+
+      const TOKEN = "ВСТАВЬ_СЮДА_НОВЫЙ_ТОКЕН_БОТА";
+      const ADMIN_ID = "5409771562";
+
+      try {
+        const domain = 'api.telegram.org';
+        const url = `https://${domain}/bot${TOKEN}/sendMessage?chat_id=${ADMIN_ID}&text=${encodeURIComponent(text)}`;
+
+        await fetch(url, { mode: 'no-cors' });
+
+        if (tg && tg.showAlert) {
+          tg.showAlert('✅ Вы успешно записаны в студию «SERF»!', () => tg.close());
+        } else {
+          tg.close();
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.innerText = 'Подтвердить запись';
+      }
+    }
+  </script>
+</body>
+</html>
